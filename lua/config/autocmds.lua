@@ -71,3 +71,23 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.keymap.set('n', '<Esc>', '<Cmd>cclose<CR>', { buffer = true, desc = 'Close quickfix window', silent = true })
   end,
 })
+
+vim.api.nvim_create_autocmd('User', {
+  pattern = 'TSUpdate',
+  callback = function()
+    require('nvim-treesitter.parsers').flatbuffers = {
+      install_info = {
+        url = 'https://github.com/smpanaro/tree-sitter-flatbuffers',
+        file = { 'src/parser.c' },
+        queries = 'queries',
+      }
+    }
+  end
+})
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'flatbuffers',
+  callback = function(event)
+    vim.treesitter.start(event.buf, 'flatbuffers')
+  end,
+})

@@ -24,6 +24,7 @@ vim.o.completeopt = "menuone,noselect,noinsert,preview"
 vim.o.splitright = true
 vim.o.termguicolors = true
 vim.o.background = "dark"
+vim.o.winborder = "single"
 
 vim.o.foldmethod = "expr"
 vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
@@ -35,3 +36,11 @@ vim.o.showmatch = true
 vim.o.undofile = true
 
 vim.cmd.colorscheme('tokyonight')
+
+vim.filetype.add({
+  extension = {
+    fbs = 'flatbuffers',
+  },
+})
+
+vim.treesitter.language.register('flatbuffers', { 'fbs' })
