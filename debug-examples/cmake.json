@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "CMake configure",
+      "type": "cmake",
+      "request": "launch",
+      "sourceDir": "${workspaceFolder}",
+      "buildDir": "${workspaceFolder}/build-debug",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

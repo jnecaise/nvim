@@ -4,18 +4,19 @@ return {
     version = '*',
     dependencies = {
       'nvim-lua/plenary.nvim',
-      'BurntSushi/ripgrep',
     },
     config = function()
-      defaults = {
-        mappings = {
-          i = {
-            ['<C-u>'] = false,
-            ['<C-d>'] = false,
+      require('telescope').setup({
+        defaults = {
+          mappings = {
+            i = {
+              ['<C-u>'] = false,
+              ['<C-d>'] = false,
+            },
           },
+          file_ignore_patterns = { 'node_modules/', '%.git/', 'target/', '%.o$', '%.out$' },
         },
-        file_ignore_patterns = { 'node_modules', '%.git/', 'target', '%.o', '%.out' },
-      }
+      })
       local builtin = require('telescope.builtin')
 
       vim.keymap.set('n', '<Leader>gf', builtin.git_files, { desc = 'Search [g]it [f]iles' })
@@ -36,18 +37,19 @@ return {
 
   {
     'nvim-telescope/telescope-fzf-native.nvim',
-    dependencies = {
-      'junegunn/fzf.vim'
-    },
+    dependencies = { 'nvim-telescope/telescope.nvim' },
+    cond = function()
+      return vim.fn.executable('cmake') == 1
+    end,
     build = 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release --target install',
     config = function()
       require('telescope').load_extension('fzf')
-      return vim.fn.executable('make') == 1
     end,
   },
 
   {
     'nvim-telescope/telescope-ui-select.nvim',
+    dependencies = { 'nvim-telescope/telescope.nvim' },
     config = function()
       require('telescope').setup({
         extensions = {

@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Cortex-M OpenOCD (fill in board/probe settings)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/firmware.elf",
+      "gdbPath": "/opt/homebrew/bin/arm-none-eabi-gdb",
+      "configFiles": [
+        "interface/YOUR_PROBE.cfg",
+        "target/YOUR_MCU.cfg"
+      ],
+      "runToEntryPoint": "main"
+    }
+  ]
+}

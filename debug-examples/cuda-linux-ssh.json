@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "CUDA Linux GPU via SSH (fill in host and paths)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "/remote/project/build/your-cuda-program",
+      "cwd": "/remote/project",
+      "args": [],
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/local/cuda/bin/cuda-gdb",
+      "pipeTransport": {
+        "pipeProgram": "ssh",
+        "pipeArgs": [
+          "YOUR_LINUX_HOST"
+        ],
+        "debuggerPath": "/usr/local/cuda/bin/cuda-gdb",
+        "pipeCwd": "${workspaceFolder}"
+      },
+      "sourceFileMap": {
+        "/remote/project": "${workspaceFolder}"
+      }
+    }
+  ]
+}

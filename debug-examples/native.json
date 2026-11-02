@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Native executable (Xcode LLDB on macOS)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/your-program",
+      "cwd": "${workspaceFolder}",
+      "args": [],
+      "runInTerminal": true
+    }
+  ]
+}

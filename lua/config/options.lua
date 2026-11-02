@@ -35,8 +35,6 @@ vim.o.matchtime = 3
 vim.o.showmatch = true
 vim.o.undofile = true
 
-vim.cmd.colorscheme('tokyonight')
-
 vim.filetype.add({
   extension = {
     fbs = 'flatbuffers',
@@ -44,3 +42,19 @@ vim.filetype.add({
 })
 
 vim.treesitter.language.register('flatbuffers', { 'fbs' })
+
+vim.filetype.add({
+  extension = { sls = 'scheme', cu = 'cuda', cuh = 'cuda', fbs = 'flatbuffers' },
+  filename = { Containerfile = 'dockerfile', ['.tmux.conf'] = 'tmux' },
+  pattern = {
+    ['.*Containerfile%..*'] = 'dockerfile',
+    ['.*/compose%.ya?ml'] = 'yaml.docker-compose',
+    ['.*/compose%..*%.ya?ml'] = 'yaml.docker-compose',
+    ['.*/docker%-compose%.ya?ml'] = 'yaml.docker-compose',
+    ['.*/docker%-compose%..*%.ya?ml'] = 'yaml.docker-compose',
+    ['.*/%.github/workflows/.*%.ya?ml'] = 'yaml.ghaction',
+    ['.*/roles/[^/]+/tasks/.*%.ya?ml'] = 'yaml.ansible',
+    ['.*/roles/[^/]+/handlers/.*%.ya?ml'] = 'yaml.ansible',
+    ['.*/playbooks/.*%.ya?ml'] = 'yaml.ansible',
+  },
+})

@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Java main (JDT LS must be ready)",
+      "type": "java",
+      "request": "launch",
+      "mainClass": "example.Main",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Kotlin JVM attach",
+      "type": "kotlin",
+      "request": "attach",
+      "hostName": "127.0.0.1",
+      "port": 5005,
+      "projectRoot": "${workspaceFolder}"
+    }
+  ]
+}

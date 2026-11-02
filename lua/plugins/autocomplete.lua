@@ -4,7 +4,7 @@ return {
     ft = 'lua',
     opts = {
       library = {
-        { path = '${3rd}/luv/library', words = { 'vim8.uv' } },
+        { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
       }
     }
   },
@@ -70,7 +70,6 @@ return {
         sources = {
           { name = 'nvim_lsp' },
           { name = 'luasnip' },
-          { name = 'neorg' },
           { name = 'lazydev' }
         }
       })

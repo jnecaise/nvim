@@ -6,9 +6,8 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 })
 
 vim.api.nvim_create_autocmd('LspAttach', {
+  group = vim.api.nvim_create_augroup('UserLspAttach', { clear = true }),
   callback = function(args)
-    local cl_enable = vim.lsp.codelens.is_enabled()
-    local ih_enable = vim.lsp.inlay_hint.is_enabled()
 
     vim.keymap.set('n', 'gd', vim.lsp.buf.definition,
       { buffer = args.buf, desc = 'LSP: [g]oto [d]efinition', silent = true })
@@ -27,9 +26,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
     vim.keymap.set({ 'n', 'v' }, '<Leader>ca', vim.lsp.buf.code_action,
       { buffer = args.buf, desc = 'LSP: [c]ode [a]ction', silent = true })
 
-    vim.keymap.set('n', '<Leader>f', vim.lsp.buf.format,
-      { buffer = args.buf, desc = 'LSP: [f]ormat buffer', silent = true })
-
     vim.keymap.set('n', '<Leader>e', vim.diagnostic.open_float,
       { buffer = args.buf, desc = 'LSP: [e]rror float', silent = true })
     vim.keymap.set('n', ']d', function() vim.diagnostic.jump({ count = 1 }) end,
@@ -38,56 +34,27 @@ vim.api.nvim_create_autocmd('LspAttach', {
       { buffer = args.buf, desc = 'LSP: Prev Diagnostic', silent = true })
 
     vim.keymap.set('n', '<Leader>cl', function()
-      if cl_enable then
-        vim.lsp.codelens.enable(false)
-        cl_enable = false
-      else
-        vim.lsp.codelens.enable(true)
-        cl_enable = true
-      end
+      local filter = { bufnr = args.buf }
+      vim.lsp.codelens.enable(not vim.lsp.codelens.is_enabled(filter), filter)
     end, { buffer = args.buf, desc = 'LSP: Toggle [c]ode [l]ens', silent = true })
 
     vim.keymap.set('n', '<Leader>ih', function()
-      if ih_enable then
-        vim.lsp.inlay_hint.enable(false)
-        il_enable = false
-      else
-        vim.lsp.inlay_hint.enable(true)
-        ih_enable = true
-      end
+      local filter = { bufnr = args.buf }
+      vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
     end, { buffer = args.buf, desc = 'LSP: Toggle [i]nlay [h]ints', silent = true })
-  end,
-})
-
-vim.api.nvim_create_autocmd('BufWritePre', {
-  callback = function()
-    vim.lsp.buf.format({ async = false })
   end,
 })
 
 vim.api.nvim_create_autocmd('FileType', {
   pattern = 'qf',
   callback = function()
-    vim.keymap.set('n', '<Esc>', '<Cmd>cclose<CR>', { buffer = true, desc = 'Close quickfix window', silent = true })
+    vim.keymap.set('n', '<Esc>', function()
+      if vim.fn.getwininfo(vim.api.nvim_get_current_win())[1].loclist == 1 then
+        vim.cmd.lclose()
+      else
+        vim.cmd.cclose()
+      end
+    end, { buffer = true, desc = 'Close list window', silent = true })
   end,
 })
 
-vim.api.nvim_create_autocmd('User', {
-  pattern = 'TSUpdate',
-  callback = function()
-    require('nvim-treesitter.parsers').flatbuffers = {
-      install_info = {
-        url = 'https://github.com/smpanaro/tree-sitter-flatbuffers',
-        file = { 'src/parser.c' },
-        queries = 'queries',
-      }
-    }
-  end
-})
-
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = 'flatbuffers',
-  callback = function(event)
-    vim.treesitter.start(event.buf, 'flatbuffers')
-  end,
-})

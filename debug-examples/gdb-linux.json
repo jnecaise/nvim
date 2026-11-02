@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "GNU GDB local (compatible Linux/target required)",
+      "type": "gdb",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/your-program",
+      "cwd": "${workspaceFolder}",
+      "args": [],
+      "stopAtBeginningOfMainSubprogram": true
+    }
+  ]
+}
